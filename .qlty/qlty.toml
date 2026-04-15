@@ -1,0 +1,51 @@
+config_version = "0"
+
+exclude_patterns = [
+  "**/vendor/**",
+  "**/testdata/**",
+]
+
+test_patterns = [
+  "**/*_test.go",
+  "**/test/**",
+]
+
+[smells]
+mode = "comment"
+
+[[source]]
+name = "default"
+default = true
+
+[[plugin]]
+name = "golangci-lint"
+mode = "comment"
+config_files = [".golangci.yml"]
+
+[[plugin]]
+name = "shellcheck"
+mode = "comment"
+
+[[plugin]]
+name = "zizmor"
+mode = "block"
+
+[[plugin]]
+name = "actionlint"
+mode = "comment"
+
+[[plugin]]
+name = "trufflehog"
+mode = "block"
+
+[[plugin]]
+name = "osv-scanner"
+mode = "block"
+
+[[plugin]]
+name = "markdownlint"
+mode = "comment"
+
+[[plugin]]
+name = "yamllint"
+mode = "comment"
